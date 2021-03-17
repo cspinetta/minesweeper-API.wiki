@@ -4,7 +4,7 @@ This app uses Basic Access Authentication. More info at https://en.wikipedia.org
 
 **URL:** https://cspinetta-minesweeper-api.herokuapp.com/docs/swagger-ui/index.html?url=/assets/swagger.json
 
-[[/images/swagger-api-doc_v2.png|Swagger UI]]
+[[/images/swagger-api-doc_v3.png|Swagger UI]]
 
 ### curl's examples
 
