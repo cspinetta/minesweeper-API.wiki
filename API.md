@@ -10,15 +10,15 @@ This app uses Basic Access Authentication. More info at https://en.wikipedia.org
 
 * **/health-check**
 
-````shell script
+```shell script
 curl -X GET https://cspinetta-minesweeper-api.herokuapp.com/health-check
-````
+```
 
 * **/players**
 
 **Create:**
 
-````shell script
+```shell script
 curl --request POST \
   --url https://cspinetta-minesweeper-api.herokuapp.com/player \
   --header 'Content-Type: application/json' \
@@ -26,29 +26,29 @@ curl --request POST \
 	"username": "<username>",
 	"password": "<password>"
 }'
-````
+```
 
 **Get by ID:**
 
-````shell script
+```shell script
 curl --request GET \
   --url https://cspinetta-minesweeper-api.herokuapp.com/player \
   --header 'Authorization: Basic <credentials>'
-````
+```
 
 **Delete by ID:**
 
-````shell script
+```shell script
 curl --request DELETE \
   --url https://cspinetta-minesweeper-api.herokuapp.com/player/2 \
   --header 'Authorization: Basic <credentials>'
-````
+```
 
 * **/games**
 
 **Create a new one:**
 
-````shell script
+```shell script
 curl --request POST \
   --url https://cspinetta-minesweeper-api.herokuapp.com/games \
   --header 'Content-Type: application/json' \
@@ -59,19 +59,19 @@ curl --request POST \
 	"width": 10,
 	"mines": 4
 }'
-````
+```
 
 **Get by ID:**
 
-````shell script
+```shell script
 curl --request GET \
   --url https://cspinetta-minesweeper-api.herokuapp.com/games/1 \
   --header 'Authorization: Basic <credentials>'
-````
+```
 
 **Reveal a cell:**
 
-````shell script
+```shell script
 curl --request PATCH \
   --url https://cspinetta-minesweeper-api.herokuapp.com/games/1 \
   --header 'Content-Type: application/json' \
@@ -83,11 +83,11 @@ curl --request PATCH \
 		"y": 10
 	}
 }'
-````
+```
 
 **Set a question flag:**
 
-````shell script
+```shell script
 curl --request PATCH \
   --url https://cspinetta-minesweeper-api.herokuapp.com/games/1 \
   --header 'Content-Type: application/json' \
@@ -99,11 +99,11 @@ curl --request PATCH \
 		"y": 10
 	}
 }'
-````
+```
 
 **Set a red flag:**
 
-````shell script
+```shell script
 curl --request PATCH \
   --url https://cspinetta-minesweeper-api.herokuapp.com/games/1 \
   --header 'Content-Type: application/json' \
@@ -115,11 +115,11 @@ curl --request PATCH \
 		"y": 10
 	}
 }'
-````
+```
 
 **Clean a cell:**
 
-````shell script
+```shell script
 curl --request PATCH \
   --url https://cspinetta-minesweeper-api.herokuapp.com/games/1 \
   --header 'Content-Type: application/json' \
@@ -131,4 +131,28 @@ curl --request PATCH \
 		"y": 10
 	}
 }'
-````
+```
+
+**Pause / Resume:**
+
+```shell script
+curl --request POST \
+  --url https://cspinetta-minesweeper-api.herokuapp.com/games/1/state \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Basic <credentials>' \ 
+  --data '{
+  "action": "pause"
+}'
+```
+
+Actions: `pause` and `resume`.
+
+**Print board in ASCII:**
+
+```shell script
+curl --request GET \
+  --url https://cspinetta-minesweeper-api.herokuapp.com/games/1/ascii \
+  --header 'Authorization: Basic <credentials>'
+```
+
+Optional param `debug=true` to show the mines.
